@@ -3,14 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Talité · Saboaria Artesanal · Uberaba</title>
+<title>Sabonetes Artesanais em Uberaba · Talité Saboaria</title>
 <meta name="description" content="Sabonetes artesanais, sais de banho e kits para presente. Feitos à mão em Uberaba, com 18 aromas entre florais, cítricos e energéticos. Peça pelo WhatsApp.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#F3EFE7">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://talitesaboaria.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Talité Saboaria">
 <meta property="og:url" content="https://talitesaboaria.com.br/">
 <meta property="og:title" content="Talité · Saboaria Artesanal">
 <meta property="og:description" content="Sabonetes artesanais e kits para presente, feitos à mão em Uberaba.">
 <meta property="og:image" content="https://talitesaboaria.com.br/img/p01.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Kit Spa da Talité com sabonetes artesanais, sais de banho e escalda-pés">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://talitesaboaria.com.br/#site",
+      "url": "https://talitesaboaria.com.br/",
+      "name": "Talité Saboaria",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "Store",
+      "@id": "https://talitesaboaria.com.br/#loja",
+      "name": "Talité Saboaria",
+      "alternateName": "Talité · Essência de Talita",
+      "description": "Saboaria artesanal em Uberaba. Sabonetes, sais de banho, difusores e kits para presente feitos à mão, com 18 aromas.",
+      "url": "https://talitesaboaria.com.br/",
+      "logo": "https://talitesaboaria.com.br/favicon.png",
+      "image": [
+        "https://talitesaboaria.com.br/img/p01.jpg",
+        "https://talitesaboaria.com.br/img/p04.jpg"
+      ],
+      "telephone": "+55-34-99859-6811",
+      "priceRange": "R$ 14,90 a R$ 129,90",
+      "currenciesAccepted": "BRL",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Uberaba",
+        "addressRegion": "MG",
+        "addressCountry": "BR"
+      },
+      "areaServed": { "@type": "City", "name": "Uberaba" },
+      "sameAs": [
+        "https://instagram.com/talite.saboaria",
+        "https://www.tiktok.com/@saboaria.talit"
+      ]
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -707,6 +759,33 @@
 (function(){
   const dinheiro = v => 'R$ ' + v.toFixed(2).replace('.', ',');
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  /* ---------- catálogo para o Google (schema), lido do dados.js ---------- */
+  try {
+    const base = 'https://talitesaboaria.com.br/';
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Store',
+      '@id': base + '#loja',
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Catálogo Talité',
+        itemListElement: [...NOVIDADES, ...PRODUTOS, ...KITS].map(p => ({
+          '@type': 'Offer',
+          price: p.preco.toFixed(2),
+          priceCurrency: 'BRL',
+          availability: 'https://schema.org/InStock',
+          itemOffered: Object.assign(
+            { '@type': 'Product', name: p.nome, description: p.desc },
+            p.foto ? { image: base + p.foto } : {}
+          )
+        }))
+      }
+    });
+    document.head.appendChild(ld);
+  } catch (e) {}
 
   /* ---------- aromas ---------- */
   const colunas = n => n <= 4 ? n : (n % 4 === 0 ? 4 : (n % 3 === 0 || n === 5) ? 3 : 4);

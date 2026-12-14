@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://talitesaboaria.com.br/sitemap.xml
