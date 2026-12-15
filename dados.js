@@ -84,6 +84,9 @@ const NOVIDADES = [
 ];
 
 const KITS = [
+  { id:"k-orion", nome:"Kit Essência de Órion", preco:179.90, inclui:"Sabonete líquido + perfume de cabelo + 2 sabonetes + sachês",
+    desc:"A linha Órion, pensada para o homem moderno. Tudo numa caixa preta com laço, pronta para encantar.",
+    foto:"img/k-orion.jpg", fita:"Novo · Natal" },
   { id:"k-delicado", nome:"Kit Delicado", preco:29.90,  inclui:"2 sabonetes + laço",
     desc:"O presente simples que agrada sempre. Dois sabonetes escolhidos, embalados com laço.",
     foto:"img/p10.jpg" },

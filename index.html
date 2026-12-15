@@ -470,6 +470,11 @@
   .rod-base{margin-top:40px;padding-top:22px;border-top:1px solid var(--linha);
     font-size:12px;letter-spacing:.06em;color:rgba(107,101,91,.75)}
 
+  /* ---------- cupom 1ª compra ---------- */
+  .cupom{display:inline-block;margin-top:18px;padding:10px 18px;border:1px solid var(--ouro);border-radius:999px;font-size:14px;line-height:1.5;color:var(--tinta);background:rgba(176,141,87,.08)}
+  .cupom strong{color:var(--ouro)}
+  .cupom span{display:block;font-size:12px;color:var(--tinta-2)}
+  .cupom-natal{color:var(--linho);margin-top:22px}
   /* ---------- natal: carrossel em destaque ---------- */
   .natal{background:var(--verde);color:var(--linho)}
   .natal-grade{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,7vw,96px);align-items:center}
@@ -580,6 +585,7 @@
         <a class="btn btn-linho" id="natal-zap" href="#" target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
         <a class="btn btn-claro" href="#kits">Ver os kits</a>
       </div>
+      <p class="cupom cupom-natal">Ganhe <strong>10% OFF</strong> na sua 1ª compra na Talité Saboaria! ✨</p>
     </div>
     <div class="rv">
       <div class="natal-palco" id="natal-palco" aria-roledescription="carrossel" aria-label="Fotos dos presentes de Natal">
@@ -681,6 +687,7 @@
       <div class="rotulo">Prontos para presentear</div>
       <h2 class="titulo">Kits para <em>presentear</em></h2>
       <p class="intro">Caixa, laço e cartão inclusos. É só entregar.</p>
+      <p class="cupom">Ganhe <strong>10% OFF</strong> na sua 1ª compra na Talité Saboaria! ✨ <span>É só avisar no WhatsApp ao fazer o pedido.</span></p>
     </div>
     <div class="kits" id="lista-kits"></div>
   </div>
@@ -825,7 +832,7 @@
   </button>
 </div>
 
-<script src="dados.js?v=13"></script>
+<script src="dados.js?v=14"></script>
 <script>
 (function(){
   const dinheiro = v => 'R$ ' + v.toFixed(2).replace('.', ',');
@@ -897,7 +904,7 @@
   document.getElementById('lista-kits').style.setProperty('--cols', Math.min(colunas(KITS.length), 3));
   document.getElementById('lista-kits').innerHTML = KITS.map(k => `
     <article class="kit rv">
-      ${k.destaque ? '<span class="fita">Mais pedido</span>' : ''}
+      ${k.fita ? `<span class="fita">${esc(k.fita)}</span>` : k.destaque ? '<span class="fita">Mais pedido</span>' : ''}
       <img loading="lazy" src="${k.foto}" alt="${esc(k.nome)} da Talité" width="1280" height="1024">
       <div class="kit-txt">
         <h3>${esc(k.nome)}</h3>
