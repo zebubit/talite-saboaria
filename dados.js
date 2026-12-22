@@ -106,7 +106,7 @@ const KITS = [
 
 /* Lembrancinhas não entram na sacola: o valor depende da quantidade,
    do acabamento e da etiqueta, então o pedido vai por orçamento. */
-const LEMBRANCINHAS_MINIMO = 30;
+const LEMBRANCINHAS_MINIMO = 20;
 
 /* Marketplaces e perfis. Item sem url nao aparece na pagina,
    entao da pra ir preenchendo aos poucos sem quebrar nada.
