@@ -83,6 +83,19 @@ const NOVIDADES = [
     desc:"Frutado e refrescante, com relevos que massageiam a pele durante o banho." }
 ];
 
+/* Velas aromáticas: a foto troca conforme o aroma. Sem preço por enquanto,
+   então o pedido vai direto para o WhatsApp e não entra na sacola. */
+const VELAS = [
+  { nome:"Lavanda",        foto:"img/velas/vela-lavanda.jpg",        desc:"Notas florais para desacelerar" },
+  { nome:"Vanilla",        foto:"img/velas/vela-vanilla.jpg",        desc:"Doce e cremosa, para deixar a casa acolhedora" },
+  { nome:"Erva-doce",      foto:"img/velas/vela-erva-doce.jpg",      desc:"Doce e aconchegante, para o dia a dia" },
+  { nome:"Alecrim",        foto:"img/velas/vela-alecrim.jpg",        desc:"Herbal e revigorante, para despertar" },
+  { nome:"Hortelã",        foto:"img/velas/vela-hortela.jpg",        desc:"Fresca e leve, para renovar o ambiente" },
+  { nome:"Bamboo",         foto:"img/velas/vela-bamboo.jpg",         desc:"Verde e suave, para um clima de calma" },
+  { nome:"Eucalipto",      foto:"img/velas/vela-eucalipto.jpg",      desc:"Fresco e herbal, para respirar fundo" },
+  { nome:"Cereja e Avelã", foto:"img/velas/vela-cereja-e-avela.jpg", desc:"Frutado e doce, para noites especiais" }
+];
+
 const KITS = [
   { id:"k-orion", nome:"Kit Essência de Órion", preco:179.90, inclui:"Sabonete líquido + perfume de cabelo + 2 sabonetes + sachês",
     desc:"A linha Órion, pensada para o homem moderno. Tudo numa caixa preta com laço, pronta para encantar.",

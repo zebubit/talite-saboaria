@@ -383,6 +383,17 @@
   @media(max-width:600px){.lb-ant,.lb-prox{top:auto;bottom:22px;margin:0}.lb-ant{left:calc(50% - 60px)}.lb-prox{right:calc(50% - 60px)}.lb-cont{margin-bottom:64px}}
   @media (prefers-reduced-motion:reduce){.carro-pista{scroll-behavior:auto}.carro-item img{transition:none}}
 
+  /* ---------- velas ---------- */
+  .velas-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+  .vela-foto{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--raio);box-shadow:var(--sombra)}
+  .vela-ops{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 24px}
+  .vela-op{min-height:44px;padding:0 18px;border:1px solid var(--linha);border-radius:99px;background:var(--papel);color:var(--tinta);font:inherit;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .vela-op:hover{border-color:var(--verde)}
+  .vela-op[aria-pressed="true"]{background:var(--verde);border-color:var(--verde);color:var(--linho)}
+  .vela-nota{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;line-height:1.4;color:var(--verde);min-height:2.8em}
+  .vela-valor{font-size:14px;color:var(--tinta-2);margin:6px 0 24px}
+  @media(max-width:880px){.velas-g{grid-template-columns:minmax(0,1fr);gap:32px}}
+
   /* ---------- sacola ---------- */
   .veu{position:fixed;inset:0;background:rgba(38,36,31,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:90}
   .veu.abre{opacity:1;pointer-events:auto}
@@ -542,6 +553,7 @@
     <nav>
       <a href="#aromas">Aromas</a>
       <a href="#novidades">Novidades</a>
+      <a href="#velas">Velas</a>
       <a href="#produtos">Produtos</a>
       <a href="#kits">Kits</a>
       <a href="#lembrancinhas">Lembrancinhas</a>
@@ -671,6 +683,22 @@
       <p class="intro">Sabonetes massageadores, com relevos que fazem massagem na pele enquanto limpam.</p>
     </div>
     <div class="kits novidades" id="lista-novidades"></div>
+  </div>
+</section>
+
+<!-- ================= VELAS ================= -->
+<section id="velas" class="fundo-2">
+  <div class="env velas-g">
+    <img class="vela-foto rv" id="vela-foto" loading="lazy" decoding="async" src="img/velas/vela-lavanda.jpg" alt="Vela aromática Talité de Lavanda em pote de vidro com tampa de madeira" width="1000" height="1000">
+    <div class="rv">
+      <div class="rotulo">Novidade para a casa</div>
+      <h2 class="titulo">Velas <em>aromáticas</em></h2>
+      <p class="intro">Velas de 100 g, feitas à mão em Uberaba. Toque em um aroma para ver a sua.</p>
+      <div class="vela-ops" id="vela-ops" role="group" aria-label="Escolher o aroma da vela"></div>
+      <p class="vela-nota" id="vela-nota" aria-live="polite"></p>
+      <p class="vela-valor">Consulte o valor e a disponibilidade pelo WhatsApp.</p>
+      <a class="btn btn-verde" id="vela-zap" href="#" target="_blank" rel="noopener">Pedir vela de Lavanda</a>
+    </div>
   </div>
 </section>
 
@@ -855,7 +883,7 @@
   </button>
 </div>
 
-<script src="dados.js?v=14"></script>
+<script src="dados.js?v=15"></script>
 <script>
 (function(){
   const dinheiro = v => 'R$ ' + v.toFixed(2).replace('.', ',');
@@ -999,6 +1027,21 @@
         </div>
       </div>
     </article>`).join('');
+
+  /* ---------- velas: escolher o aroma troca a foto, a frase e o pedido ---------- */
+  const opsVela = document.getElementById('vela-ops');
+  opsVela.innerHTML = VELAS.map((v,i) => `<button type="button" class="vela-op" data-i="${i}">${esc(v.nome)}</button>`).join('');
+  const escolherVela = i => {
+    const v = VELAS[i], foto = document.getElementById('vela-foto'), btn = document.getElementById('vela-zap');
+    [...opsVela.children].forEach((b,n) => b.setAttribute('aria-pressed', n === i));
+    foto.src = v.foto;
+    foto.alt = `Vela aromática Talité de ${v.nome} em pote de vidro com tampa de madeira`;
+    document.getElementById('vela-nota').textContent = v.desc;
+    btn.textContent = `Pedir vela de ${v.nome}`;
+    btn.href = zap(`Olá, Talité! Vim pelo site e quero a vela aromática de ${v.nome}, de 100 g. Qual é o valor?`);
+  };
+  opsVela.addEventListener('click', e => { const b = e.target.closest('.vela-op'); if(b) escolherVela(+b.dataset.i); });
+  escolherVela(0);
 
   /* ================= SACOLA ================= */
   let sacola = [];
